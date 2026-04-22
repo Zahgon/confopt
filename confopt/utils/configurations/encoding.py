@@ -58,16 +58,7 @@ class ConfigurationEncoder:
         Ensures deterministic column ordering and explicit one-hot encoding for
         categorical parameters.
         """
-        self.categorical_mappings = {}
-        self.column_names = []
-
-        for param_name in sorted(self.search_space.keys()):
-            param_range = self.search_space[param_name]
-
-            if isinstance(param_range, CategoricalRange):
-                self._add_categorical_columns(param_name, param_range.choices)
-            else:
-                self.column_names.append(param_name)
+        pass
 
     def _add_categorical_columns(self, param_name: str, choices: List) -> None:
         """
@@ -77,16 +68,7 @@ class ConfigurationEncoder:
             param_name (str): Name of the categorical parameter.
             choices (List): List of possible categorical values.
         """
-        sorted_values = sorted(choices, key=str)
-        param_mappings = {}
-
-        for value in sorted_values:
-            column_idx = len(self.column_names)
-            column_name = f"{param_name}_{value}"
-            param_mappings[value] = column_idx
-            self.column_names.append(column_name)
-
-        self.categorical_mappings[param_name] = param_mappings
+        pass
 
     def _create_feature_matrix(self, configurations: List[Dict]) -> np.ndarray:
         """

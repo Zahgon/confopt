@@ -40,14 +40,7 @@ class EstimatorConfig(BaseModel):
         return issubclass(self.estimator_class, BaseEnsembleEstimator)
 
     def is_quantile_estimator(self) -> bool:
-        return issubclass(
-            self.estimator_class,
-            (
-                BaseSingleFitQuantileEstimator,
-                BaseMultiFitQuantileEstimator,
-                QuantileEnsembleEstimator,
-            ),
-        )
+        pass
 
 
 # Reference names of search estimator architectures:

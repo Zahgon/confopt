@@ -17,8 +17,7 @@ logger = logging.getLogger(__name__)
 
 def quantile_loss(y_true: np.ndarray, y_pred: np.ndarray, quantile: float) -> float:
     """Compute the quantile loss (pinball loss) for quantile regression evaluation."""
-    errors = y_true - y_pred
-    return np.mean(np.maximum(quantile * errors, (quantile - 1) * errors))
+    pass
 
 
 class QuantileLassoMeta:
@@ -55,13 +54,7 @@ class QuantileLassoMeta:
         self, weights: np.ndarray, X: np.ndarray, y: np.ndarray
     ) -> float:
         """Compute quantile loss + L1 penalty."""
-        y_pred = X @ weights
-        errors = y - y_pred
-        quantile_loss = np.mean(
-            np.maximum(self.quantile * errors, (self.quantile - 1) * errors)
-        )
-        l1_penalty = self.alpha * np.sum(np.abs(weights))
-        return quantile_loss + l1_penalty
+        pass
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> "QuantileLassoMeta":
         """Fit quantile lasso using scipy optimization.

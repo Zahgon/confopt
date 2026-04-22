@@ -132,31 +132,7 @@ class ConformalTuner:
             ValueError: If function signature doesn't match requirements
             TypeError: If type annotations are incorrect
         """
-        signature = inspect.signature(self.objective_function)
-        args = list(signature.parameters.values())
-
-        if len(args) != 1:
-            raise ValueError("Objective function must take exactly one argument.")
-
-        first_arg = args[0]
-        if first_arg.name != "configuration":
-            raise ValueError(
-                "The objective function must take exactly one argument named 'configuration'."
-            )
-
-        type_hints = get_type_hints(self.objective_function)
-        if "configuration" in type_hints and type_hints["configuration"] is not Dict:
-            raise TypeError(
-                "The 'configuration' argument of the objective must be of type Dict."
-            )
-        if "return" in type_hints and type_hints["return"] not in [
-            int,
-            float,
-            np.number,
-        ]:
-            raise TypeError(
-                "The return type of the objective function must be numeric (int, float, or np.number)."
-            )
+        pass
 
     def process_warm_starts(self) -> None:
         """Initialize optimization with pre-evaluated configurations.
@@ -727,7 +703,7 @@ class ConformalTuner:
         Returns:
             Dictionary containing the optimal parameter configuration
         """
-        return self.study.get_best_configuration()
+        pass
 
     def get_best_value(self) -> float:
         """Retrieve the best objective function value achieved during optimization.
@@ -738,4 +714,4 @@ class ConformalTuner:
         Returns:
             Best objective function value achieved
         """
-        return self.study.get_best_performance()
+        pass

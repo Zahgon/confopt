@@ -12,24 +12,11 @@ class IntRange(BaseModel):
 
     @field_validator("max_value")
     def max_gt_min(cls, v, info: ValidationInfo):
-        if (
-            hasattr(info, "data")
-            and "min_value" in info.data
-            and v <= info.data["min_value"]
-        ):
-            raise ValueError("max_value must be greater than min_value")
-        return v
+        pass
 
     @field_validator("log_scale")
     def log_scale_positive_values(cls, v, info: ValidationInfo):
-        if (
-            v
-            and hasattr(info, "data")
-            and "min_value" in info.data
-            and info.data["min_value"] <= 0
-        ):
-            raise ValueError("log_scale=True requires min_value > 0")
-        return v
+        pass
 
 
 class FloatRange(BaseModel):
@@ -41,13 +28,7 @@ class FloatRange(BaseModel):
 
     @field_validator("max_value")
     def max_gt_min(cls, v, info: ValidationInfo):
-        if (
-            hasattr(info, "data")
-            and "min_value" in info.data
-            and v <= info.data["min_value"]
-        ):
-            raise ValueError("max_value must be greater than min_value")
-        return v
+        pass
 
 
 class CategoricalRange(BaseModel):
@@ -57,9 +38,7 @@ class CategoricalRange(BaseModel):
 
     @field_validator("choices")
     def non_empty_choices(cls, v):
-        if len(v) == 0:
-            raise ValueError("choices must not be empty")
-        return v
+        pass
 
 
 ParameterRange = Union[IntRange, FloatRange, CategoricalRange]

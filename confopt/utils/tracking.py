@@ -182,7 +182,7 @@ class Study:
         Args:
             trials: List of Trial objects to append.
         """
-        self.trials.extend(trials)
+        pass
 
     def get_searched_configurations(self) -> list[dict]:
         """
@@ -191,10 +191,7 @@ class Study:
         Returns:
             List of configuration dictionaries.
         """
-        searched_configurations = []
-        for trial in self.trials:
-            searched_configurations.append(trial.configuration)
-        return searched_configurations
+        pass
 
     def get_searched_performances(self) -> list[dict]:
         """
@@ -203,10 +200,7 @@ class Study:
         Returns:
             List of performance values.
         """
-        searched_performances = []
-        for trial in self.trials:
-            searched_performances.append(trial.performance)
-        return searched_performances
+        pass
 
     def get_best_configuration(self) -> dict:
         """
@@ -216,15 +210,7 @@ class Study:
         Returns:
             Best configuration dictionary.
         """
-        searched_configurations = []
-        for trial in self.trials:
-            searched_configurations.append((trial.configuration, trial.performance))
-
-        if self.metric_optimization == "minimize":
-            best_config, _ = min(searched_configurations, key=lambda x: x[1])
-        else:  # maximize
-            best_config, _ = max(searched_configurations, key=lambda x: x[1])
-        return best_config
+        pass
 
     def get_best_performance(self) -> float:
         """
@@ -234,14 +220,7 @@ class Study:
         Returns:
             Best performance value.
         """
-        searched_performances = []
-        for trial in self.trials:
-            searched_performances.append(trial.performance)
-
-        if self.metric_optimization == "minimize":
-            return min(searched_performances)
-        else:  # maximize
-            return max(searched_performances)
+        pass
 
     def get_average_target_model_runtime(self) -> float:
         """
@@ -250,11 +229,7 @@ class Study:
         Returns:
             Average runtime in seconds.
         """
-        target_model_runtimes = []
-        for trial in self.trials:
-            if trial.target_model_runtime is not None:
-                target_model_runtimes.append(trial.target_model_runtime)
-        return sum(target_model_runtimes) / len(target_model_runtimes)
+        pass
 
 
 class BaseConfigurationManager:
@@ -378,21 +353,7 @@ class StaticConfigurationManager(BaseConfigurationManager):
         """
         Initializes the static candidate configuration pool and encoder.
         """
-        # Generate all candidate configurations
-        self.all_candidate_configs = get_tuning_configurations(
-            parameter_grid=self.search_space,
-            n_configurations=self.n_candidate_configurations,
-            random_state=None,
-            sampling_method="uniform",
-        )
-
-        # Setup encoder
-        self._setup_encoder()
-
-        # Build hash-to-index mapping for O(1) lookups
-        for i, config in enumerate(self.all_candidate_configs):
-            config_hash = create_config_hash(config)
-            self.config_to_index[config_hash] = i
+        pass
 
     def mark_as_searched(self, config: dict, performance: float) -> None:
         """
